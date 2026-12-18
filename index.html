@@ -17,41 +17,6 @@
   <link rel="stylesheet" href="css/weekend.css">
   <link rel="stylesheet" href="css/video.css">
   <link rel="stylesheet" href="css/article.css">
-  <link rel="stylesheet" href="css/intro.css">
-  <link rel="modulepreload" href="js/intro.js">
-  <link rel="modulepreload" href="js/intro3d.js">
-  <script>
-    /* Brand opening: decide before first paint whether it plays on this launch
-       (once per browser session, not for article deep links), so the page is
-       black from the very first frame. A failsafe guarantees it can never
-       leave a black screen behind. See js/intro.js. */
-    (function () {
-      var q = (location.search.match(/[?&]intro=([\w-]+)/) || [])[1];
-      var played = false;
-      try { played = sessionStorage.getItem('iolm.intro') === '1'; } catch (e) {}
-      var play = q === '0' ? false
-        : (q === '1' || q === 'demo') ? true
-        : !played && !/^#\/a\//.test(location.hash) && document.visibilityState !== 'hidden';
-      window.__iolIntroPlan = { play: play, demo: q === 'demo' };
-      if (!play) return;
-      var html = document.documentElement;
-      html.classList.add('intro-pending');
-      document.getElementById('themeColor').setAttribute('content', '#000000');
-      var t0 = Date.now();
-      var guard = setInterval(function () {
-        if (window.__iolIntroDone) return clearInterval(guard);
-        var dl = window.__iolIntroDeadline;
-        var stuck = dl ? Date.now() > dl && document.visibilityState === 'visible' : Date.now() - t0 > 6000;
-        if (!stuck) return;
-        clearInterval(guard);
-        html.classList.remove('intro-pending', 'intro-active');
-        var el = document.getElementById('iolIntro');
-        if (el) el.remove();
-        window.__iolIntroDone = true;
-        window.dispatchEvent(new Event('iol-intro-end'));
-      }, 500);
-    })();
-  </script>
 </head>
 <body class="is-booting">
   <a class="skip-link" href="#main">Skip to content</a>
