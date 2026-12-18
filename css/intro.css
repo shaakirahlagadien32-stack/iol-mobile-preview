@@ -1,0 +1,46 @@
+/* =====================================================================
+   IOL — cinematic brand opening (js/intro.js). App launch only, in both
+   weekday and weekend modes. Every moving part is positioned by JS; this
+   file only sets up the layers and the pre-paint black.
+   ===================================================================== */
+
+/* Set synchronously by the <head> script before first paint, so the page
+   never flashes (white weekday page) before the intro mounts. */
+html.intro-pending, html.intro-pending body { background: #000 !important; }
+html.intro-pending body > :not(.intro) { visibility: hidden; }
+html.intro-pending, html.intro-active { overflow: hidden; }
+
+/* The header logo is the landing spot: hidden until the intro logo lands on it. */
+html.intro-active .hdr__brand .iol-logo { visibility: hidden; }
+html.intro-active .dev { visibility: hidden; }
+
+.intro {
+  position: fixed; inset: 0; z-index: 2147483000;
+  overflow: hidden; contain: strict;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+  cursor: pointer;
+}
+.intro__bg { position: absolute; inset: 0; background: #000; will-change: clip-path, opacity; }
+
+/* The 3D scene (js/intro3d.js): photo cards flying in WebGL, assembling
+   into the logo's red element. Drawn on one full-screen canvas. */
+.intro__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+
+.intro__logo {
+  position: absolute; left: 0; top: 0; visibility: hidden;
+  width: 609px; height: 459px; /* exact logo units; JS scales it to size */
+  transform-origin: 0 0; overflow: visible;
+  will-change: transform;
+}
+.intro__accent { fill: #EC1B25; }
+.intro__ink { fill: #FFFFFF; }
+
+/* Shown only when focused (keyboard / switch access). Tapping anywhere also skips. */
+.intro__skip {
+  position: absolute; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  padding: 10px 14px; border-radius: 20px;
+  background: rgba(255, 255, 255, .12); color: #fff;
+  font: 600 13px/1 var(--font, system-ui, sans-serif);
+  opacity: 0; pointer-events: none;
+}
+.intro__skip:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid #fff; outline-offset: 2px; }

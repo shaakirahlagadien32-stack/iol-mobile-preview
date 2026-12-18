@@ -1,0 +1,130 @@
+{
+  "_readme": "DEVELOPMENT DEMO ONLY (loaded only on dev hosts via ?intro=demo or the DEV panel). Placeholder photography from picsum.photos, the same placeholders the prototype already uses. It is NOT IOL footage and the category labels do not match the pictures. Never ship this file as the montage.",
+  "version": "demo-1",
+  "settings": {
+    "maxFrames": 10,
+    "order": "shuffle"
+  },
+  "items": [
+    {
+      "id": "demo-breaking-news",
+      "category": "breaking-news",
+      "label": "Breaking news and major world events (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/1067/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-sa-news",
+      "category": "sa-news",
+      "label": "South African news and public-interest stories (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/28/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-football",
+      "category": "football",
+      "label": "Football (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/18/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-rugby",
+      "category": "rugby",
+      "label": "Rugby (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/35/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-cricket",
+      "category": "cricket",
+      "label": "Cricket (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/145/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-other-sport",
+      "category": "other-sport",
+      "label": "Other sports (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/17/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-entertainment",
+      "category": "entertainment",
+      "label": "Entertainment and celebrities (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/1082/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-movies-tv",
+      "category": "movies-tv",
+      "label": "Movies and television (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/158/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-music",
+      "category": "music",
+      "label": "Music (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/56/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-motoring",
+      "category": "motoring",
+      "label": "Motoring and new vehicles (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/1074/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-tech",
+      "category": "tech",
+      "label": "Technology and gadgets (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/2/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-gaming",
+      "category": "gaming",
+      "label": "Gaming (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/3/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-lifestyle",
+      "category": "lifestyle",
+      "label": "Lifestyle (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/1080/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-food-fashion",
+      "category": "food-fashion",
+      "label": "Food and fashion (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/21/720/1280",
+      "focal": "50% 50%"
+    },
+    {
+      "id": "demo-travel-culture",
+      "category": "travel-culture",
+      "label": "Travel and culture (placeholder)",
+      "type": "image",
+      "src": "https://picsum.photos/id/1018/720/1280",
+      "focal": "50% 50%"
+    }
+  ]
+}

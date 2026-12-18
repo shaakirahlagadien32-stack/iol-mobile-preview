@@ -1,0 +1,109 @@
+/* =====================================================================
+   Weekday — stand-in for the existing IOL mobile site (white header,
+   centred logo, burger right, "Top Stories" with red-highlighted lead).
+   ===================================================================== */
+.wd { padding: 14px var(--pad) 8px; color: #373737; }
+.wd-ad { display: grid; place-items: center; gap: 4px; height: 82px; margin-bottom: 14px; border-radius: 10px; background: #FFF; box-shadow: var(--shadow); }
+.wd-ad small { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; color: #999; }
+.wd-ad span { font-size: 13px; color: #555; }
+
+.wd-h { display: flex; align-items: center; justify-content: space-between; margin: 22px 0 12px; }
+.wd-h h2 { display: flex; align-items: center; gap: 8px; font-size: 21px; font-weight: 700; color: #111; }
+.wd-h h2 i { display: block; width: 5px; height: 20px; border-radius: 2px; background: var(--iol-red); }
+.wd-h a { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; font-size: 13px; font-weight: 600; color: var(--iol-red); }
+.wd-h a svg { width: 15px; height: 15px; }
+.wd > .wd-h:first-of-type { margin-top: 4px; }
+
+.wd-lead { position: relative; display: block; aspect-ratio: 1 / 1; max-height: 70vh; width: 100%; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.wd-lead__media { position: absolute; inset: 0; }
+.wd-lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 55%); }
+.wd-lead__cap { position: absolute; left: 14px; right: 14px; bottom: 16px; z-index: 1; }
+.wd-lead__by { display: inline-block; margin-bottom: 6px; padding: 3px 8px; border-radius: 4px; background: rgba(0, 0, 0, .5); color: #fff; font-size: 12px; }
+.wd-lead h1 { font-size: 22px; line-height: 1.5; font-weight: 700; color: #fff; }
+.wd-lead h1 span { background: rgba(210, 35, 42, .88); padding: 2px 8px; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+.wd-list { display: grid; gap: 14px; margin-top: 14px; }
+.wd-card { display: block; padding: 10px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+.wd-card__media { aspect-ratio: 16 / 9; border-radius: 8px; margin-bottom: 10px; }
+.wd-card h3 { font-size: 17px; font-weight: 600; line-height: 1.4; color: #111; }
+.wd-by { margin-top: 6px; font-size: 12px; color: #6B6B6B; }
+.wd-by time { color: var(--iol-red); font-weight: 600; }
+
+.wd-panel { margin-top: 12px; padding: 4px 12px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+.wd-row { display: grid; grid-template-columns: 112px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #EEE; }
+.wd-row:last-child { border-bottom: 0; }
+.wd-row__media { aspect-ratio: 16 / 11; border-radius: 6px; }
+.wd-row h3 { font-size: 14.5px; font-weight: 600; line-height: 1.4; color: #111; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+.wd-sec { margin-top: 8px; }
+.wd-crumbs { margin: 4px 0 -8px; font-size: 12px; color: #777; }
+.wd-crumbs a { color: var(--iol-red); }
+
+/* Sub-section chips (shared by both modes) */
+.subnav { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--pad)) 14px; padding: 0 var(--pad); }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav a { flex: none; display: flex; align-items: center; min-height: 38px; padding: 0 14px; border: 1px solid var(--line); border-radius: 19px; font-size: 12.5px; font-weight: 500; white-space: nowrap; color: var(--fg); }
+.subnav a.is-active { border-color: var(--accent); color: var(--accent-text); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.we-page .subnav { margin: 14px 0 0; }
+
+/* ---------------------------------------------------------------------
+   Weekday carousels + micro-interactions (shared behaviour with the
+   Weekend: scroll-snap rails, arrows, swipe guard, shared-element morph),
+   dressed in the standard IOL style: white cards, IOL red accents.
+   --------------------------------------------------------------------- */
+.wd .wd-block { margin-top: 26px; }
+.wd .wd-block .wd-h { margin-top: 0; }
+.wd .wd-rail { margin: 0 calc(-1 * var(--pad)); padding-bottom: 12px; }
+.wd .wd-rail .tile { padding: 8px 8px 12px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); }
+.wd .rail--tiles .tile { width: min(62vw, 240px); }
+.wd .rail--port .tile { width: min(46vw, 180px); }
+.wd .wd-rail .tile__media { border-radius: 7px; }
+.wd .wd-rail .tile__cat { margin-top: 9px; color: var(--iol-red); }
+.wd .wd-rail .tile__title { color: #111; }
+.wd .wd-rail .tile__num { border-left-color: var(--iol-red); }
+.wd .wd-rail .vcard__caption { color: #111; }
+.wd-h h2 .live-dot { margin-left: 2px; }
+.wd .arrow { background: #fff; border-color: #E4E4E4; color: #222; box-shadow: var(--shadow); }
+.wd .arrow:active { background: var(--iol-red); border-color: var(--iol-red); color: #fff; }
+
+/* Breaking / Watch switcher (same swipeable panes and sliding ink as the Weekend) */
+.wd-bw { margin-top: 12px; border-radius: 10px; background: #fff; box-shadow: var(--shadow); overflow: hidden; }
+.wd-bw .bw { background: #fff; }
+.wd-bw .bw__tabs { padding: 0 12px; border-bottom-color: #EEE; }
+.wd-bw .bw__tabs [role="tab"] { color: #777; }
+.wd-bw .bw__tabs [aria-selected="true"] { color: #111; }
+.wd-bw .bw__ink { background: var(--iol-red); }
+.wd-bw .bw__pane { padding: 2px 12px 0; }
+.wd-bw .brk { border-bottom-color: #EEE; }
+.wd-bw .brk__title { color: #111; }
+.wd-bw .brk__time, .wd-bw .bw__more { color: var(--iol-red); }
+.wd-bw .brk__cat { color: #777; }
+
+/* Shorts, opinion and travel rails in IOL dress */
+.wd .rail--vert .vcard { width: min(42vw, 170px); }
+.wd .wd-rail .vcard__frame { border-radius: 10px; box-shadow: var(--shadow); }
+.wd .wd-rail .textcard { width: min(78vw, 310px); background: #fff; border-color: #EEE; }
+.wd .wd-rail .textcard--quote { border-top-color: var(--iol-red); }
+.wd .wd-rail .textcard__mark { color: var(--iol-red); }
+.wd .wd-rail .textcard__title { color: #111; }
+.wd .wd-rail .textcard__dek { color: #555; }
+.wd .wd-rail .poster { box-shadow: var(--shadow); border-radius: 10px; }
+.wd .rail--discover .poster { width: min(78vw, 320px); }
+.wd .wd-rail .tile__cat--light { color: #fff; opacity: .85; }
+
+/* Section-head red bar draws in when a page enters */
+main.is-entering .wd-h h2 i { animation: wdBar .6s var(--ease-out) both .15s; transform-origin: bottom; }
+@keyframes wdBar { from { transform: scaleY(0); } to { transform: none; } }
+
+/* Lead story: gentle image drift on press/hover, like the Weekend hero */
+.wd-lead .ph img { transition: opacity .5s var(--ease-out), transform 1.2s var(--ease-out); }
+@media (hover: hover) { .wd-lead.press:hover .ph img { transform: scale(1.05); } }
+.wd-card.press:active, .wd-row.press:active { transform: scale(.98); }
+
+/* Article reader keeps IOL red in weekday mode */
+html[data-mode="weekday"] .reader__progress { background: var(--iol-red); }
+html[data-mode="weekday"] .art__head .label { background: var(--iol-red); }
+
+@media (prefers-reduced-motion: reduce) {
+  main.is-entering .wd-h h2 i { animation: none; }
+}

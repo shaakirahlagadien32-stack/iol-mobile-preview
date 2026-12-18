@@ -1,0 +1,107 @@
+/* =====================================================================
+   Immersive article layer + shared-element ghost
+   ===================================================================== */
+.reader {
+  position: fixed; inset: 0; z-index: 100;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: var(--bg); color: var(--fg);
+  visibility: hidden;
+  --art-fg: var(--fg);
+}
+html[data-mode="weekend"][data-theme="dark"] .reader { --art-fg: #D9D9D9; }
+.reader.is-open { visibility: visible; }
+
+.reader__progress { position: fixed; left: 0; right: 0; top: 0; z-index: 4; height: 3px; background: var(--crimson-hi); transform-origin: left center; transform: scaleX(var(--progress, 0)); pointer-events: none; }
+
+.reader__bar {
+  position: sticky; top: 0; z-index: 3;
+  display: flex; align-items: center; justify-content: space-between;
+  height: calc(56px + env(safe-area-inset-top, 0px)); margin-bottom: calc(-56px - env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 10px 0;
+  transition: background-color .3s, box-shadow .3s;
+}
+.reader.is-scrolled .reader__bar { background: var(--hdr-bg); box-shadow: 0 1px 0 var(--hdr-line); }
+.reader__btn {
+  width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(8, 8, 8, .45); color: #fff; border: 1px solid rgba(255, 255, 255, .18);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: background-color .3s, color .3s, border-color .3s;
+}
+.reader__btn svg { width: 20px; height: 20px; }
+.reader.is-scrolled .reader__btn { background: transparent; color: var(--hdr-fg); border-color: var(--hdr-line); }
+.reader__logo { height: 24px; width: auto; opacity: 0; transition: opacity .3s; }
+.reader__ink { fill: var(--logo-ink); }
+.reader.is-scrolled .reader__logo { opacity: 1; }
+
+/* Featured image: pinned while the body flows up into it.
+   --p (0..1) is set from the reader's scroll position. */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+.art { --p: 0; --feather: 72px; position: relative; }
+.art__hero { position: sticky; top: 0; z-index: 0; height: min(64svh, 540px); min-height: 360px; overflow: hidden; background: #111; }
+.art__media { position: absolute; inset: 0; overflow: hidden; }
+.art__media img {
+  transition: opacity .5s var(--ease-out);
+  transform-origin: 50% 40%;
+  transform: scale(calc(1 + var(--p) * .14)) translateY(calc(var(--p) * -3%));
+}
+.art__shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 8, 8, .55) 0%, rgba(8, 8, 8, 0) 22%, rgba(8, 8, 8, .1) 42%, rgba(8, 8, 8, .88) 88%, rgba(8, 8, 8, .95) 100%); }
+.art__veil { position: absolute; inset: 0; background: var(--bg); opacity: calc(var(--p) * .6); pointer-events: none; }
+.art__head {
+  position: absolute; left: var(--pad); right: var(--pad); bottom: calc(var(--feather) + 14px); color: #fff;
+  opacity: calc(1 - var(--p) * 1.7);
+  transform: translateY(calc(var(--p) * -70px)) scale(calc(1 - var(--p) * .06));
+  transform-origin: left bottom;
+}
+.art__title { margin-top: 12px; font-size: clamp(26px, 7.4vw, 34px); font-weight: 700; line-height: 1.17; letter-spacing: -.012em; color: #fff; text-wrap: balance; outline: none; }
+
+/* The body is a sheet whose leading edge is feathered into the picture,
+   so text rises *into* the image rather than sliding over it. */
+.art__body-wrap {
+  position: relative; z-index: 1;
+  margin-top: calc(-1 * var(--feather));
+  padding-top: var(--feather);
+  background: linear-gradient(180deg, transparent 0, var(--bg) var(--feather));
+}
+
+/* During the morph the picture leaves its frame and leads the layer's clip */
+.art.is-morphing .art__hero { overflow: visible; z-index: 2; background: transparent; }
+.art.is-morphing .art__media { z-index: 0; }
+.art.is-morphing .art__media img { transition: none; }
+
+/* Dim the page underneath as the article opens out of it */
+.reader-scrim { position: fixed; inset: 0; z-index: 98; background: rgba(8, 8, 8, .6); opacity: 0; pointer-events: none; }
+.reader--under { visibility: visible; pointer-events: none; }
+.reader { will-change: clip-path; }
+
+.art__main { max-width: 680px; margin: 0 auto; padding: 22px var(--pad) 40px; }
+.art__dek { font-size: 18px; line-height: 1.5; font-weight: 500; color: var(--head); }
+.art__byline { display: flex; align-items: center; gap: 12px; margin: 18px 0 24px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.art__avatar { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--crimson); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+.art__byline b { display: block; font-size: 14px; color: var(--head); }
+.art__byline small { display: block; font-size: 12px; color: var(--muted); }
+
+.art__body p { margin-bottom: 1.15em; font-size: 17px; line-height: 1.75; color: var(--art-fg); }
+.art__figure { margin: 28px calc(-1 * var(--pad)); }
+.art__figure .ph { aspect-ratio: 3 / 2; }
+.art__figure figcaption { padding: 8px var(--pad) 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.art__pull { margin: 30px 0; padding-left: 16px; border-left: 3px solid var(--crimson); font-size: 21px; font-weight: 600; line-height: 1.4; color: var(--head); }
+.art__note { margin: 26px 0; padding: 14px 16px; border-radius: 12px; background: var(--chip); font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.art__related { margin-top: 36px; }
+.art__related h2 { margin-bottom: 4px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.art__related .row:last-child { border-bottom: 0; }
+.art__home { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 22px; font-size: 14px; font-weight: 600; color: var(--accent-text); }
+.art__home svg { width: 18px; height: 18px; }
+
+/* Weekday articles keep the standard IOL palette */
+html[data-mode="weekday"] .reader { --art-fg: #333; }
+
+/* The flying image during the shared-element transition */
+.ghost { position: fixed; z-index: 110; overflow: hidden; pointer-events: none; will-change: left, top, width, height; background: #111; }
+.ghost img { width: 100%; height: 100%; object-fit: cover; }
+
+.toast { position: fixed; left: 50%; bottom: calc(24px + var(--safe-b)); z-index: 130; transform: translateX(-50%); padding: 10px 16px; border-radius: 20px; background: #111; color: #fff; font-size: 13px; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); animation: toast 2.2s var(--ease) forwards; }
+@keyframes toast { 0% { opacity: 0; transform: translate(-50%, 8px); } 12%, 85% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .art__media img { transform: none; }
+}

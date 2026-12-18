@@ -1,0 +1,182 @@
+{
+  "_readme": "Editorial montage for the app's opening animation. See intro/README.md. Put files in intro/media/ (or use full CDN URLs), fill in src, and bump version so every device refreshes its cached copy. Items with an empty src are ignored.",
+  "version": "3",
+  "settings": {
+    "maxFrames": 24,
+    "order": "shuffle"
+  },
+  "items": [
+    {
+      "id": "rugby-world-cup-2023",
+      "category": "rugby",
+      "label": "Springboks lift the 2023 Rugby World Cup",
+      "type": "image",
+      "src": "intro/media/rugby-world-cup-2023.jpg",
+      "focal": "45% 40%",
+      "credit": "Supplied by IOL editorial (confirm rights)",
+      "hero": true
+    },
+    {
+      "id": "rugby-world-cup-2007",
+      "category": "rugby",
+      "label": "Springboks, Rugby World Cup 2007",
+      "type": "image",
+      "src": "intro/media/rugby-world-cup-2007.jpg",
+      "focal": "40% 35%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "cricket-proteas",
+      "category": "cricket",
+      "label": "Proteas celebrate a wicket",
+      "type": "image",
+      "src": "intro/media/cricket-proteas.jpg",
+      "focal": "45% 45%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "football-2010-world-cup",
+      "category": "football",
+      "label": "Soccer City, 2010 FIFA World Cup",
+      "type": "image",
+      "src": "intro/media/football-2010-world-cup.jpg",
+      "focal": "65% 40%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "breaking-saps",
+      "category": "breaking-news",
+      "label": "Arrests and policing",
+      "type": "image",
+      "src": "intro/media/breaking-saps.jpg",
+      "focal": "30% 50%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "breaking-smash-and-grab",
+      "category": "breaking-news",
+      "label": "Smash-and-grab crime",
+      "type": "image",
+      "src": "intro/media/breaking-smash-and-grab.jpg",
+      "focal": "45% 50%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "news-crime-scene",
+      "category": "sa-news",
+      "label": "Crime scene investigation",
+      "type": "image",
+      "src": "intro/media/news-crime-scene.jpg",
+      "focal": "60% 55%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "news-constitutional-court",
+      "category": "sa-news",
+      "label": "Constitutional Court",
+      "type": "image",
+      "src": "intro/media/news-constitutional-court.jpg",
+      "focal": "60% 50%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "news-election-posters",
+      "category": "sa-news",
+      "label": "Election posters",
+      "type": "image",
+      "src": "intro/media/news-election-posters.jpg",
+      "focal": "60% 45%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "news-hillbrow",
+      "category": "sa-news",
+      "label": "Hillbrow, Johannesburg",
+      "type": "image",
+      "src": "intro/media/news-hillbrow.jpg",
+      "focal": "40% 50%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "travel-table-mountain",
+      "category": "travel-culture",
+      "label": "Table Mountain from the water",
+      "type": "image",
+      "src": "intro/media/travel-table-mountain.jpg",
+      "focal": "35% 55%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "lifestyle-rooftop",
+      "category": "lifestyle",
+      "label": "Rooftop working view",
+      "type": "image",
+      "src": "intro/media/lifestyle-rooftop.jpg",
+      "focal": "45% 55%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "food-breakfast",
+      "category": "food-fashion",
+      "label": "Breakfast spread",
+      "type": "image",
+      "src": "intro/media/food-breakfast.jpg",
+      "focal": "50% 50%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "tv-streaming",
+      "category": "movies-tv",
+      "label": "Streaming services",
+      "type": "image",
+      "src": "intro/media/tv-streaming.jpg",
+      "focal": "45% 45%",
+      "credit": "Supplied by IOL editorial (confirm rights)"
+    },
+    {
+      "id": "entertainment-01",
+      "category": "entertainment",
+      "label": "Entertainment and celebrities (NEEDED)",
+      "type": "image",
+      "src": "",
+      "focal": "50% 40%",
+      "credit": ""
+    },
+    {
+      "id": "music-01",
+      "category": "music",
+      "label": "Music (NEEDED)",
+      "type": "image",
+      "src": "",
+      "focal": "50% 40%",
+      "credit": ""
+    },
+    {
+      "id": "motoring-01",
+      "category": "motoring",
+      "label": "Motoring and new vehicles (NEEDED)",
+      "type": "image",
+      "src": "",
+      "focal": "50% 40%",
+      "credit": ""
+    },
+    {
+      "id": "tech-01",
+      "category": "tech",
+      "label": "Technology and gadgets (NEEDED)",
+      "type": "image",
+      "src": "",
+      "focal": "50% 40%",
+      "credit": ""
+    },
+    {
+      "id": "gaming-01",
+      "category": "gaming",
+      "label": "Gaming (NEEDED)",
+      "type": "image",
+      "src": "",
+      "focal": "50% 40%",
+      "credit": ""
+    }
+  ]
+}
