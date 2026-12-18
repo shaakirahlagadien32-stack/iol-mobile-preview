@@ -75,14 +75,7 @@ The clock override is kept for the browser tab session only (`sessionStorage`).
 
 ## Opening animation
 
-On launch (weekday and weekend), the sequence plays in four stages (about 5 s):
-1. In 3D (WebGL), 21 editorial photo cards run as one train flat across the screen, curve into a 3D coil, then unspool in order into place.
-2. The camera pulls back as the cards assemble into the IOL logo's exact red element, which turns solid red.
-3. The white lettering completes the logo.
-4. The logo lands in the header. The photos are editorial-owned: see [`intro/README.md`](intro/README.md).
-
-- **Code:** `js/intro.js` (timeline, media, logo, landing), `js/intro3d.js` (the WebGL scene) and `css/intro.css`, plus a small pre-paint script in the `index.html` `<head>`.
-- **Testing:** `?intro=1` forces it, `?intro=0` turns it off and `?intro=demo` uses placeholder photos (dev only). The DEV panel also has **Replay intro** buttons.
+The IOL opening animation is for the IOL app only, so the mobile website doesn't play it. It was removed from this site. Its last version is in commit `1cbfe26` of this repository, if the app team needs it.
 
 ## Files
 
@@ -108,12 +101,6 @@ weekend-mobile/
   js/data.js, feeds.js   placeholder stories, events, nav, video feeds
   js/icons.js            inline SVG icons
   js/devtools.js         dev-only time controls (dynamically imported)
-  js/intro.js            launch brand animation (dynamically imported)
-  js/intro3d.js          its 3D scene: photo cards assembling into the red element (WebGL)
-  css/intro.css          intro layers + pre-paint black
-  intro/montage.json     editorial montage list (see intro/README.md)
-  intro/montage.demo.json  DEV-only placeholder montage
-  intro/media/           intro photos go here
 ```
 
 ## Connecting real content later

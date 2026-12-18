@@ -84,10 +84,6 @@ function setTheme(theme, { persist = false, animate = true } = {}) {
   updateThemeColor();
 }
 function updateThemeColor() {
-  if (html.classList.contains('intro-pending') || html.classList.contains('intro-active')) {
-    document.getElementById('themeColor').setAttribute('content', '#000000');
-    return;
-  }
   const c = html.dataset.mode === 'weekend' && html.dataset.theme === 'dark' ? '#080808' : '#FFFFFF';
   document.getElementById('themeColor').setAttribute('content', c);
 }
@@ -238,32 +234,6 @@ if (startHash.startsWith('#/a/')) {
 window.addEventListener('hashchange', onRoute);
 requestAnimationFrame(() => document.body.classList.remove('is-booting'));
 
-/* ------------------------- brand opening --------------------------- */
-// Plays on app launch in BOTH weekday and weekend modes (decided before first
-// paint in index.html). The homepage above is already rendered underneath,
-// so the intro never delays it; the logo lands on the header logo.
-let intro = null;
-async function startIntro({ demo = false } = {}) {
-  try { sessionStorage.setItem('iolm.intro', '1'); } catch { /* private mode */ }
-  try {
-    // Loaded on demand: a problem in the intro can never stop the app booting.
-    const { playIntro } = await import('./intro.js');
-    intro = playIntro({
-      manifest: demo && DEV ? 'intro/montage.demo.json' : 'intro/montage.json',
-      target: () => document.querySelector('.hdr__brand .iol-logo'),
-      onDone: () => updateThemeColor(),
-    });
-  } catch (err) {
-    console.error('[intro]', err);
-    html.classList.remove('intro-pending', 'intro-active');
-    window.__iolIntroDone = true;
-    updateThemeColor();
-  }
-  return intro;
-}
-window.addEventListener('iol-intro-end', () => updateThemeColor()); // failsafe path
-if (window.__iolIntroPlan?.play) startIntro({ demo: window.__iolIntroPlan.demo });
-
 const scheduler = startScheduler(
   (m) => applyMode(m, { animate: true, live: true }),
   (now) => {
@@ -285,7 +255,6 @@ if (DEV) {
   devtools.mountDevtools({
     clock, scheduler,
     getMode: () => mode,
-    replayIntro: (demo) => { window.scrollTo({ top: 0 }); startIntro({ demo }); },
     replay: () => {
       const m = mode;
       applyMode(m === 'weekend' ? 'weekday' : 'weekend', { animate: false });
@@ -295,4 +264,4 @@ if (DEV) {
 }
 
 // Expose minimal state for automated testing in development only.
-if (DEV) window.__iol = { get mode() { return mode; }, get edition() { return edition; }, get intro() { return intro; }, startIntro, clock, scheduler };
+if (DEV) window.__iol = { get mode() { return mode; }, get edition() { return edition; }, clock, scheduler };

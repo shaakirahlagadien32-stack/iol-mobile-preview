@@ -57,7 +57,7 @@ export function applyUrlPreset(clock) {
   history.replaceState(history.state, '', url);
 }
 
-export function mountDevtools({ clock, scheduler, getMode, replay, replayIntro }) {
+export function mountDevtools({ clock, scheduler, getMode, replay }) {
   const el = document.createElement('aside');
   el.className = 'dev';
   el.setAttribute('aria-label', 'Development time override');
@@ -80,10 +80,6 @@ export function mountDevtools({ clock, scheduler, getMode, replay, replayIntro }
         <button type="button" data-live><b>Live time</b><small>real SAST clock</small></button>
       </div>
       <button class="dev__replay" type="button" data-replay>Replay header transformation</button>
-      <div class="dev__grid dev__grid--intro">
-        <button type="button" data-intro><b>Replay intro</b><small>editorial montage</small></button>
-        <button type="button" data-intro-demo><b>Intro (demo)</b><small>placeholder photos</small></button>
-      </div>
     </div>`;
   document.body.append(el);
 
@@ -130,8 +126,6 @@ export function mountDevtools({ clock, scheduler, getMode, replay, replayIntro }
       return;
     }
     if (e.target.closest('[data-replay]')) { setOpen(false); setTimeout(replay, 300); }
-    if (e.target.closest('[data-intro]')) { setOpen(false); setTimeout(() => replayIntro?.(false), 300); }
-    if (e.target.closest('[data-intro-demo]')) { setOpen(false); setTimeout(() => replayIntro?.(true), 300); }
   });
 
   setInterval(render, 500);
