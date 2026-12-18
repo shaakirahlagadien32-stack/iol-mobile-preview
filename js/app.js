@@ -26,7 +26,19 @@ function isDevHost() {
   const h = location.hostname;
   return h === 'localhost' || h === '127.0.0.1' || h === '::1' || h === '[::1]'
     || /\.(localhost|local|test)$/.test(h)
-    || /^\d{1,3}(\.\d{1,3}){3}$/.test(h); // bare IP: phone on the local network
+    || /^\d{1,3}(\.\d{1,3}){3}$/.test(h) // bare IP: phone on the local network
+    || previewOptIn();
+}
+/** Hosted preview (e.g. GitHub Pages): the time panel is opt-in with ?dev=1
+ *  for this browser tab (?dev=0 turns it off again). Never on iol.co.za. */
+function previewOptIn() {
+  if (/(^|\.)iol\.co\.za$/.test(location.hostname)) return false;
+  const q = new URLSearchParams(location.search).get('dev');
+  try {
+    if (q === '1') sessionStorage.setItem('iolm.dev', '1');
+    if (q === '0') sessionStorage.removeItem('iolm.dev');
+    return sessionStorage.getItem('iolm.dev') === '1';
+  } catch { return q === '1'; }
 }
 const DEV = isDevHost();
 let devtools = null;
@@ -207,6 +219,10 @@ for (const id of ['footSocials']) {
 }
 
 if (DEV) devtools.applyUrlPreset?.(clock);
+// Review preview (GitHub Pages, or ?preview): a Weekday / Weekend switch. Never on iol.co.za.
+const PREVIEW = (/\.github\.io$/.test(location.hostname) || new URLSearchParams(location.search).has('preview'));
+const preview = PREVIEW ? await import('./preview.js').catch(() => null) : null;
+preview?.restorePreview(clock);
 applyMode(modeAt(clock.now()), { animate: false });
 
 // Initial page: an article deep link renders the homepage beneath it.
@@ -259,6 +275,11 @@ const scheduler = startScheduler(
     }
   },
 );
+
+preview?.mountPreviewSwitch({
+  clock, modeAt,
+  onChange: (m) => { scheduler.mode = m; applyMode(m, { animate: true }); },
+});
 
 if (DEV) {
   devtools.mountDevtools({

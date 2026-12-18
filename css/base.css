@@ -185,3 +185,10 @@ html[data-mode="weekend"] .iol-logo__accent { fill: #E0242C; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Review preview only (js/preview.js): Weekday / Weekend switch */
+.pvw { position: fixed; left: 50%; bottom: calc(12px + var(--safe-b)); z-index: 140; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 22px; background: rgba(20, 20, 20, .92); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 6px 20px rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-family: var(--font); }
+.pvw__label { padding: 0 8px 0 10px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .55); }
+.pvw button { min-height: 34px; padding: 0 12px; border-radius: 17px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, .8); transition: background-color .2s, color .2s; }
+.pvw button[aria-pressed="true"] { background: #E0242C; color: #fff; }
+html.intro-pending .pvw, html.intro-active .pvw, html.is-playing .pvw { display: none; }
